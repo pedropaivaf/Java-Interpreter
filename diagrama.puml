@@ -1,0 +1,57 @@
+@startuml DiagramaDeClasses
+
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
+skinparam arrowColor Black
+skinparam linetype ortho
+hide fields
+hide circle
+
+interface Criterio {
+    + avaliar(produto : Produto) : boolean
+}
+
+class Produto {
+    + Produto(nome, categoria, preco)
+    + getNome() : String
+    + getCategoria() : String
+    + getPreco() : double
+}
+
+class CriterioNome {
+    + CriterioNome(palavra : String)
+    + avaliar(produto : Produto) : boolean
+}
+
+class CriterioCategoria {
+    + CriterioCategoria(categoria : String)
+    + avaliar(produto : Produto) : boolean
+}
+
+class CriterioPreco {
+    + CriterioPreco(precoMaximo : double)
+    + avaliar(produto : Produto) : boolean
+}
+
+class CriterioE {
+    + CriterioE(esquerdo, direito)
+    + avaliar(produto : Produto) : boolean
+}
+
+class CriterioOU {
+    + CriterioOU(esquerdo, direito)
+    + avaliar(produto : Produto) : boolean
+}
+
+Criterio <|.. CriterioNome
+Criterio <|.. CriterioCategoria
+Criterio <|.. CriterioPreco
+Criterio <|.. CriterioE
+Criterio <|.. CriterioOU
+CriterioE --> "2" Criterio : compoe
+CriterioOU --> "2" Criterio : compoe
+CriterioNome ..> Produto
+CriterioCategoria ..> Produto
+CriterioPreco ..> Produto
+
+@enduml
