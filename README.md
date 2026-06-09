@@ -10,14 +10,6 @@ Um e-commerce precisa filtrar produtos por nome, categoria e preço. As regras p
 
 **Interpreter** — a interface `Criterio` define `avaliar(Produto)`. Critérios terminais (`CriterioNome`, `CriterioCategoria`, `CriterioPreco`) avaliam uma condição simples. Critérios compostos (`CriterioE`, `CriterioOU`) combinam dois critérios usando AND/OR, formando uma árvore de expressões que pode ser aninhada livremente.
 
-## Como rodar
-
-```bash
-cd Java-Interpreter
-mvn test
-```
-
-7 testes passando.
 
 ## Diagrama de classes
 
